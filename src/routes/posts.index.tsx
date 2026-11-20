@@ -1,29 +1,32 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import z from "zod";
-
-const searchParamSchema = z.object({
-  sortBy: z.enum(["price", "created_at", "updated_at"]),
-  stars: z.number().min(1).max(5).catch(10),
-});
+import { createFileRoute } from "@tanstack/react-router";
+import { FormProvider, useController, useForm } from "react-hook-form";
+import { formFieldFactory } from "./-form-field";
 
 export const Route = createFileRoute("/posts/")({
   component: RouteComponent,
-  validateSearch: searchParamSchema,
-  errorComponent: () => {
-    return <h1>Error Sucker</h1>;
-  },
 });
 
+type SignForm = {
+  name: string;
+  email: string;
+  password: string;
+};
+
+const FormField = formFieldFactory<SignForm>();
+
 function RouteComponent() {
+  const form = useForm<SignForm>({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+  });
   return (
-    <Link
-      to="/posts"
-      search={{
-        sortBy: "price",
-        stars: 2,
-      }}
-    >
-      RIGHT HERE
-    </Link>
+    <FormProvider {...form}>
+      <form>
+        <FormField name="name" />
+      </form>
+    </FormProvider>
   );
 }
