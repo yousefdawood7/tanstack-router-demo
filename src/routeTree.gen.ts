@@ -14,6 +14,7 @@ import { Route as appRouteRouteImport } from './routes/(app)/route'
 import { Route as LayRouteRouteImport } from './routes/_lay/route'
 import { Route as SettingsRouteImport } from './routes/_settings'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CounterRouteImport } from './routes/counter'
 import { Route as PostsRouteImport } from './routes/posts'
 import { Route as appOneRouteImport } from './routes/(app)/one'
 import { Route as plainThreeRouteImport } from './routes/(plain)/three'
@@ -54,6 +55,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CounterRoute = CounterRouteImport.update({
+  id: '/counter',
+  path: '/counter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostsRoute = PostsRouteImport.update({
@@ -164,6 +170,7 @@ const AccountsFileChar123accountIdChar125DotjsonSettingsSplatTestidTsxIndexRoute
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/counter': typeof CounterRoute
   '/posts': typeof PostsRouteWithChildren
   '/users/$userId': typeof UsersUserIdRouteRouteWithChildren
   '/one': typeof appOneRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/counter': typeof CounterRoute
   '/users/$userId': typeof UsersUserIdRouteRouteWithChildren
   '/one': typeof appOneRoute
   '/three': typeof plainThreeRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/_lay': typeof LayRouteRouteWithChildren
   '/_settings': typeof SettingsRouteWithChildren
   '/about': typeof AboutRoute
+  '/counter': typeof CounterRoute
   '/posts': typeof PostsRouteWithChildren
   '/users/$userId': typeof UsersUserIdRouteRouteWithChildren
   '/(app)/one': typeof appOneRoute
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/counter'
     | '/posts'
     | '/users/$userId'
     | '/one'
@@ -260,6 +270,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/counter'
     | '/users/$userId'
     | '/one'
     | '/three'
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/_lay'
     | '/_settings'
     | '/about'
+    | '/counter'
     | '/posts'
     | '/users/$userId'
     | '/(app)/one'
@@ -311,6 +323,7 @@ export interface RootRouteChildren {
   LayRouteRoute: typeof LayRouteRouteWithChildren
   SettingsRoute: typeof SettingsRouteWithChildren
   AboutRoute: typeof AboutRoute
+  CounterRoute: typeof CounterRoute
   PostsRoute: typeof PostsRouteWithChildren
   UsersUserIdRouteRoute: typeof UsersUserIdRouteRouteWithChildren
   plainThreeRoute: typeof plainThreeRoute
@@ -357,6 +370,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counter': {
+      id: '/counter'
+      path: '/counter'
+      fullPath: '/counter'
+      preLoaderRoute: typeof CounterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posts': {
@@ -581,6 +601,7 @@ const rootRouteChildren: RootRouteChildren = {
   LayRouteRoute: LayRouteRouteWithChildren,
   SettingsRoute: SettingsRouteWithChildren,
   AboutRoute: AboutRoute,
+  CounterRoute: CounterRoute,
   PostsRoute: PostsRouteWithChildren,
   UsersUserIdRouteRoute: UsersUserIdRouteRouteWithChildren,
   plainThreeRoute: plainThreeRoute,
