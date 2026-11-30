@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FormProvider, useController, useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import { formFieldFactory } from "./-form-field";
 
 export const Route = createFileRoute("/posts/")({
   component: RouteComponent,
+
+  loader: ({ context }) => {},
 });
 
 type SignForm = {

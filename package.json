@@ -17,6 +17,7 @@
     "@tanstack/react-table": "^9.3.1",
     "@tanstack/react-table-devtools": "^9.3.1",
     "@tanstack/zod-adapter": "^1.167.0",
+    "axios": "^1.21.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",

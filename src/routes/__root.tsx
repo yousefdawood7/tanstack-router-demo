@@ -1,8 +1,18 @@
 import * as React from "react";
-import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
+import {
+  Link,
+  Outlet,
+  createRootRoute,
+  createRootRouteWithContext,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import type { AxiosInstance } from "axios";
 
-export const Route = createRootRoute({
+type ApiInstance = {
+  api: AxiosInstance;
+};
+
+export const Route = createRootRouteWithContext<ApiInstance>()({
   component: RootComponent,
 });
 

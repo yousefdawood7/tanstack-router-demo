@@ -5,9 +5,14 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { tableDevtoolsPlugin } from "@tanstack/react-table-devtools";
+import { apiClient } from "./lib/api";
 
 export const router = createRouter({
   routeTree,
+
+  context: {
+    api: apiClient,
+  },
 });
 
 createRoot(document.getElementById("root")!).render(
