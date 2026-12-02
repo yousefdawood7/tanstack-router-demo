@@ -17,10 +17,12 @@
     "@tanstack/react-table": "^9.3.1",
     "@tanstack/react-table-devtools": "^9.3.1",
     "@tanstack/zod-adapter": "^1.167.0",
+    "@yd7/try-catch": "^1.0.0",
     "axios": "^1.21.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
+    "react-hot-toast": "^2.6.1",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

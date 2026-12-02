@@ -5,7 +5,11 @@ import { formFieldFactory } from "./-form-field";
 export const Route = createFileRoute("/posts/")({
   component: RouteComponent,
 
-  loader: ({ context }) => {},
+  loader: ({ context }) => {
+    return context.api.getAllPosts();
+  },
+
+  pendingComponent: () => <h1>Loading</h1>,
 });
 
 type SignForm = {
@@ -17,18 +21,20 @@ type SignForm = {
 const FormField = formFieldFactory<SignForm>();
 
 function RouteComponent() {
-  const form = useForm<SignForm>({
-    defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-    },
-  });
-  return (
-    <FormProvider {...form}>
-      <form>
-        <FormField name="name" />
-      </form>
-    </FormProvider>
-  );
+  // const form = useForm<SignForm>({
+  //   defaultValues: {
+  //     name: "",
+  //     email: "",
+  //     password: "",
+  //   },
+  // });
+  // return (
+  //   <FormProvider {...form}>
+  //     <form>
+  //       <FormField name="name" />
+  //     </form>
+  //   </FormProvider>
+  // );
+  const posts = Route.useLoaderData();
+  return <pre>{JSON.stringify(posts, null, 2)}</pre>;
 }

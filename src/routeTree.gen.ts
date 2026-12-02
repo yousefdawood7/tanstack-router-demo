@@ -10,21 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as appRouteRouteImport } from './routes/(app)/route'
-import { Route as LayRouteRouteImport } from './routes/_lay/route'
 import { Route as SettingsRouteImport } from './routes/_settings'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CounterRouteImport } from './routes/counter'
 import { Route as PostsRouteImport } from './routes/posts'
-import { Route as appOneRouteImport } from './routes/(app)/one'
-import { Route as plainThreeRouteImport } from './routes/(plain)/three'
-import { Route as LayTwoRouteImport } from './routes/_lay/two'
 import { Route as PostsIndexRouteImport } from './routes/posts.index'
 import { Route as PostsTestChar123PostIdChar125RouteImport } from './routes/posts.test-{-$postId}'
 import { Route as SettingsConfigChar123fileNameChar125DotjsonRouteImport } from './routes/settings.config-{$fileName}[.]json'
 import { Route as SettingsConfigsChar123Char125DotjsonRouteImport } from './routes/settings.configs-{$}[.]json'
 import { Route as SettingsPasswordsRouteImport } from './routes/settings_.passwords'
 import { Route as UsersUserIdRouteRouteImport } from './routes/users/$userId/route'
+import { Route as appAuthLoginRouteImport } from './routes/(app)/_auth/login'
 import { Route as SettingsSettingsIndexRouteImport } from './routes/_settings.settings.index'
 import { Route as SettingsSettingsPaymentRouteImport } from './routes/_settings.settings.payment'
 import { Route as SettingsSettingsProfileRouteImport } from './routes/_settings.settings.profile'
@@ -38,14 +34,6 @@ import { Route as AccountsFileChar123accountIdChar125DotjsonSettingsSplatTestidT
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const appRouteRoute = appRouteRouteImport.update({
-  id: '/(app)',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LayRouteRoute = LayRouteRouteImport.update({
-  id: '/_lay',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -66,21 +54,6 @@ const PostsRoute = PostsRouteImport.update({
   id: '/posts',
   path: '/posts',
   getParentRoute: () => rootRouteImport,
-} as any)
-const appOneRoute = appOneRouteImport.update({
-  id: '/one',
-  path: '/one',
-  getParentRoute: () => appRouteRoute,
-} as any)
-const plainThreeRoute = plainThreeRouteImport.update({
-  id: '/(plain)/three',
-  path: '/three',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LayTwoRoute = LayTwoRouteImport.update({
-  id: '/two',
-  path: '/two',
-  getParentRoute: () => LayRouteRoute,
 } as any)
 const PostsIndexRoute = PostsIndexRouteImport.update({
   id: '/',
@@ -113,6 +86,11 @@ const SettingsPasswordsRoute = SettingsPasswordsRouteImport.update({
 const UsersUserIdRouteRoute = UsersUserIdRouteRouteImport.update({
   id: '/users/$userId',
   path: '/users/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const appAuthLoginRoute = appAuthLoginRouteImport.update({
+  id: '/(app)/_auth/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsSettingsIndexRoute = SettingsSettingsIndexRouteImport.update({
@@ -173,14 +151,12 @@ export interface FileRoutesByFullPath {
   '/counter': typeof CounterRoute
   '/posts': typeof PostsRouteWithChildren
   '/users/$userId': typeof UsersUserIdRouteRouteWithChildren
-  '/one': typeof appOneRoute
-  '/three': typeof plainThreeRoute
-  '/two': typeof LayTwoRoute
   '/posts/test-{-$postId}': typeof PostsTestChar123PostIdChar125Route
   '/settings/config-{$fileName}.json': typeof SettingsConfigChar123fileNameChar125DotjsonRouteWithChildren
   '/settings/configs-{$}.json': typeof SettingsConfigsChar123Char125DotjsonRoute
   '/settings/passwords': typeof SettingsPasswordsRoute
   '/posts/': typeof PostsIndexRoute
+  '/login': typeof appAuthLoginRoute
   '/settings/payment': typeof SettingsSettingsPaymentRoute
   '/settings/profile': typeof SettingsSettingsProfileRoute
   '/on-disk/storage-{-$postId}/$': typeof OnDiskStorageChar123PostIdChar125SplatRoute
@@ -196,13 +172,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/counter': typeof CounterRoute
   '/users/$userId': typeof UsersUserIdRouteRouteWithChildren
-  '/one': typeof appOneRoute
-  '/three': typeof plainThreeRoute
-  '/two': typeof LayTwoRoute
   '/posts/test-{-$postId}': typeof PostsTestChar123PostIdChar125Route
   '/settings/configs-{$}.json': typeof SettingsConfigsChar123Char125DotjsonRoute
   '/settings/passwords': typeof SettingsPasswordsRoute
   '/posts': typeof PostsIndexRoute
+  '/login': typeof appAuthLoginRoute
   '/settings/payment': typeof SettingsSettingsPaymentRoute
   '/settings/profile': typeof SettingsSettingsProfileRoute
   '/on-disk/storage-{-$postId}/$': typeof OnDiskStorageChar123PostIdChar125SplatRoute
@@ -216,21 +190,17 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/(app)': typeof appRouteRouteWithChildren
-  '/_lay': typeof LayRouteRouteWithChildren
   '/_settings': typeof SettingsRouteWithChildren
   '/about': typeof AboutRoute
   '/counter': typeof CounterRoute
   '/posts': typeof PostsRouteWithChildren
   '/users/$userId': typeof UsersUserIdRouteRouteWithChildren
-  '/(app)/one': typeof appOneRoute
-  '/(plain)/three': typeof plainThreeRoute
-  '/_lay/two': typeof LayTwoRoute
   '/posts/test-{-$postId}': typeof PostsTestChar123PostIdChar125Route
   '/settings/config-{$fileName}.json': typeof SettingsConfigChar123fileNameChar125DotjsonRouteWithChildren
   '/settings/configs-{$}.json': typeof SettingsConfigsChar123Char125DotjsonRoute
   '/settings_/passwords': typeof SettingsPasswordsRoute
   '/posts/': typeof PostsIndexRoute
+  '/(app)/_auth/login': typeof appAuthLoginRoute
   '/_settings/settings/payment': typeof SettingsSettingsPaymentRoute
   '/_settings/settings/profile': typeof SettingsSettingsProfileRoute
   '/on-disk/storage-{-$postId}/$': typeof OnDiskStorageChar123PostIdChar125SplatRoute
@@ -249,14 +219,12 @@ export interface FileRouteTypes {
     | '/counter'
     | '/posts'
     | '/users/$userId'
-    | '/one'
-    | '/three'
-    | '/two'
     | '/posts/test-{-$postId}'
     | '/settings/config-{$fileName}.json'
     | '/settings/configs-{$}.json'
     | '/settings/passwords'
     | '/posts/'
+    | '/login'
     | '/settings/payment'
     | '/settings/profile'
     | '/on-disk/storage-{-$postId}/$'
@@ -272,13 +240,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/counter'
     | '/users/$userId'
-    | '/one'
-    | '/three'
-    | '/two'
     | '/posts/test-{-$postId}'
     | '/settings/configs-{$}.json'
     | '/settings/passwords'
     | '/posts'
+    | '/login'
     | '/settings/payment'
     | '/settings/profile'
     | '/on-disk/storage-{-$postId}/$'
@@ -291,21 +257,17 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/(app)'
-    | '/_lay'
     | '/_settings'
     | '/about'
     | '/counter'
     | '/posts'
     | '/users/$userId'
-    | '/(app)/one'
-    | '/(plain)/three'
-    | '/_lay/two'
     | '/posts/test-{-$postId}'
     | '/settings/config-{$fileName}.json'
     | '/settings/configs-{$}.json'
     | '/settings_/passwords'
     | '/posts/'
+    | '/(app)/_auth/login'
     | '/_settings/settings/payment'
     | '/_settings/settings/profile'
     | '/on-disk/storage-{-$postId}/$'
@@ -319,17 +281,15 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  appRouteRoute: typeof appRouteRouteWithChildren
-  LayRouteRoute: typeof LayRouteRouteWithChildren
   SettingsRoute: typeof SettingsRouteWithChildren
   AboutRoute: typeof AboutRoute
   CounterRoute: typeof CounterRoute
   PostsRoute: typeof PostsRouteWithChildren
   UsersUserIdRouteRoute: typeof UsersUserIdRouteRouteWithChildren
-  plainThreeRoute: typeof plainThreeRoute
   SettingsConfigChar123fileNameChar125DotjsonRoute: typeof SettingsConfigChar123fileNameChar125DotjsonRouteWithChildren
   SettingsConfigsChar123Char125DotjsonRoute: typeof SettingsConfigsChar123Char125DotjsonRoute
   SettingsPasswordsRoute: typeof SettingsPasswordsRoute
+  appAuthLoginRoute: typeof appAuthLoginRoute
   OnDiskStorageChar123PostIdChar125SplatRoute: typeof OnDiskStorageChar123PostIdChar125SplatRoute
   LanguagesChar123LangCharChar125ArchiveSplatRoute: typeof LanguagesChar123LangCharChar125ArchiveSplatRoute
   AccountsFileChar123accountIdChar125DotjsonSettingsSplatTestidTsxIndexRoute: typeof AccountsFileChar123accountIdChar125DotjsonSettingsSplatTestidTsxIndexRoute
@@ -342,20 +302,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(app)': {
-      id: '/(app)'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof appRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_lay': {
-      id: '/_lay'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof LayRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_settings': {
@@ -385,27 +331,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/posts'
       preLoaderRoute: typeof PostsRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/(app)/one': {
-      id: '/(app)/one'
-      path: '/one'
-      fullPath: '/one'
-      preLoaderRoute: typeof appOneRouteImport
-      parentRoute: typeof appRouteRoute
-    }
-    '/(plain)/three': {
-      id: '/(plain)/three'
-      path: '/three'
-      fullPath: '/three'
-      preLoaderRoute: typeof plainThreeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_lay/two': {
-      id: '/_lay/two'
-      path: '/two'
-      fullPath: '/two'
-      preLoaderRoute: typeof LayTwoRouteImport
-      parentRoute: typeof LayRouteRoute
     }
     '/posts/': {
       id: '/posts/'
@@ -447,6 +372,13 @@ declare module '@tanstack/react-router' {
       path: '/users/$userId'
       fullPath: '/users/$userId'
       preLoaderRoute: typeof UsersUserIdRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(app)/_auth/login': {
+      id: '/(app)/_auth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof appAuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_settings/settings/': {
@@ -515,30 +447,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface appRouteRouteChildren {
-  appOneRoute: typeof appOneRoute
-}
-
-const appRouteRouteChildren: appRouteRouteChildren = {
-  appOneRoute: appOneRoute,
-}
-
-const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
-  appRouteRouteChildren,
-)
-
-interface LayRouteRouteChildren {
-  LayTwoRoute: typeof LayTwoRoute
-}
-
-const LayRouteRouteChildren: LayRouteRouteChildren = {
-  LayTwoRoute: LayTwoRoute,
-}
-
-const LayRouteRouteWithChildren = LayRouteRoute._addFileChildren(
-  LayRouteRouteChildren,
-)
-
 interface SettingsRouteChildren {
   SettingsSettingsPaymentRoute: typeof SettingsSettingsPaymentRoute
   SettingsSettingsProfileRoute: typeof SettingsSettingsProfileRoute
@@ -597,19 +505,17 @@ const SettingsConfigChar123fileNameChar125DotjsonRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  appRouteRoute: appRouteRouteWithChildren,
-  LayRouteRoute: LayRouteRouteWithChildren,
   SettingsRoute: SettingsRouteWithChildren,
   AboutRoute: AboutRoute,
   CounterRoute: CounterRoute,
   PostsRoute: PostsRouteWithChildren,
   UsersUserIdRouteRoute: UsersUserIdRouteRouteWithChildren,
-  plainThreeRoute: plainThreeRoute,
   SettingsConfigChar123fileNameChar125DotjsonRoute:
     SettingsConfigChar123fileNameChar125DotjsonRouteWithChildren,
   SettingsConfigsChar123Char125DotjsonRoute:
     SettingsConfigsChar123Char125DotjsonRoute,
   SettingsPasswordsRoute: SettingsPasswordsRoute,
+  appAuthLoginRoute: appAuthLoginRoute,
   OnDiskStorageChar123PostIdChar125SplatRoute:
     OnDiskStorageChar123PostIdChar125SplatRoute,
   LanguagesChar123LangCharChar125ArchiveSplatRoute:
